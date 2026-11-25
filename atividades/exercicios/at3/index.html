@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Atividade Calculadora</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+</head>
+<body>
+  <h2>Calculadora</h2>
+  <input type="number" id="n1" placeholder="Número 1">
+  <input type="text" id="op" placeholder="+ - * /" maxlength="1">
+  <input type="number" id="n2" placeholder="Número 2">
+  <button onclick="calcular()">Calcular</button>
+  <p id="resultado"></p>
+
+  <script>
+    function calcular() {
+      const a = parseFloat(document.getElementById("n1").value);
+      const b = parseFloat(document.getElementById("n2").value);
+      const op = document.getElementById("op").value;
+      const res = document.getElementById("resultado");
+      let r;
+
+      if (isNaN(a) || isNaN(b)) { res.textContent = "Digite dois números válidos."; return; }
+
+      if (op === "+") r = a + b;
+      else if (op === "-") r = a - b;
+      else if (op === "*") r = a * b;
+      else if (op === "/") {
+        if (b === 0) { res.textContent = "Não é possível dividir por zero."; return; }
+        r = a / b;
+      } else { res.textContent = "Operador inválido. Use + - * ou /"; return; }
+
+      res.textContent = "Resultado: " + r;
+    }
+    
+  </script>
+</body>
+</html>

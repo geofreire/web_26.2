@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Atividade Adivinhe o número</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+</head>
+<body>
+  <h2>Adivinhe o número (1 a 100)</h2>
+  <input type="number" id="chute" min="1" max="100">
+  <button onclick="jogar()">Chutar</button>
+  <button onclick="reiniciar()">Reiniciar</button>
+  <p id="dica"></p>
+  <p>Tentativas: <span id="tentativas">0</span></p>
+
+  <script>
+    let secreto = Math.floor(Math.random() * 100) + 1;
+    let tentativas = 0;
+
+    function jogar() {
+      const chute = parseInt(document.getElementById("chute").value);
+      const dica = document.getElementById("dica");
+      if (isNaN(chute)) { dica.textContent = "Digite um número."; return; }
+
+      tentativas++;
+      document.getElementById("tentativas").textContent = tentativas;
+
+      if (chute === secreto) dica.textContent = "Acertou! O número era " + secreto + ".";
+      else if (secreto > chute) dica.textContent = "O número secreto é MAIOR.";
+      else dica.textContent = "O número secreto é MENOR.";
+    }
+
+    function reiniciar() {
+      secreto = Math.floor(Math.random() * 100) + 1;
+      tentativas = 0;
+      document.getElementById("tentativas").textContent = 0;
+      document.getElementById("dica").textContent = "";
+      document.getElementById("chute").value = "";
+    }
+    
+  </script>
+</body>
+</html>

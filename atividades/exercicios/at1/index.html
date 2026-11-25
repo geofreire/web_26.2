@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Atividade adicionar</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    
+</head>
+<body>
+  <button id="btn">Adicionar</button>
+  <div id="itens"></div>
+
+  <script>
+    let contador = 0;
+    const area = document.getElementById("itens");
+
+    document.getElementById("btn").addEventListener("click", function () {
+      contador++;
+      const item = document.createElement("div");
+      item.className = "item";
+      item.textContent = contador;
+      area.appendChild(item);
+    });
+
+  </script>
+</body>
+</html>

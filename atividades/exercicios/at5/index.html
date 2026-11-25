@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Atividade Termo</title>
+
+</head>
+<body>
+  <h2>Termo</h2>
+  <p>Descubra a palavra de 5 letras, você tem 6 chances.</p>
+  <div id="tabuleiro"></div>
+  <input type="text" id="palpite" maxlength="5" placeholder="5 letras">
+  <button onclick="tentar()">Enviar</button>
+  <button onclick="iniciar()">Novo jogo</button>
+  <p id="msg"></p>
+
+  <script>
+    const palavras = ["banco", "carro", "folha", "gatos", "livro", "mundo", "praia", "tempo", "verde", "festa"];
+    let secreta, tentativa;
+
+    function iniciar() {
+      secreta = palavras[Math.floor(Math.random() * palavras.length)];
+      tentativa = 0;
+      document.getElementById("tabuleiro").innerHTML = "";
+      document.getElementById("msg").textContent = "";
+      document.getElementById("palpite").value = "";
+      document.getElementById("palpite").disabled = false;
+    }
+
+    function tentar() {
+      const input = document.getElementById("palpite");
+      const palpite = input.value.toLowerCase();
+      const msg = document.getElementById("msg");
+
+      if (palpite.length !== 5) { msg.textContent = "Digite uma palavra com 5 letras."; return; }
+      msg.textContent = "";
+
+      const linha = document.createElement("div");
+      linha.className = "linha";
+
+      for (let i = 0; i < 5; i++) {
+        const l = document.createElement("div");
+        l.className = "letra";
+        l.textContent = palpite[i];
+        if (palpite[i] === secreta[i]) l.classList.add("certa");
+        else if (secreta.includes(palpite[i])) l.classList.add("existe");
+        else l.classList.add("errada");
+        linha.appendChild(l);
+      }
+      document.getElementById("tabuleiro").appendChild(linha);
+      tentativa++;
+      input.value = "";
+
+      if (palpite === secreta) {
+        msg.textContent = "Parabéns, você acertou!";
+        input.disabled = true;
+      } else if (tentativa === 6) {
+        msg.textContent = "Fim de jogo! A palavra era: " + secreta.toUpperCase();
+        input.disabled = true;
+      }
+    }
+
+    iniciar();
+  </script>
+</body>
+</html>
