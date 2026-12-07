@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Os maiores campeões do Brasil</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f5fb; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1b2433; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 1.6rem; margin: 0 0 12px; color: #1e2a3d; }
+.cartao { background: #fff; border-radius: 12px; border: 1px solid #e3e7f0; overflow: hidden; }
+.cartao-titulo { padding: 14px 16px; font-weight: 600; }
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 520px; }
+thead th { background: #1f2a3d; color: #fff; font-weight: 500; font-size: .9rem; padding: 12px 8px; text-align: center; }
+th.esq, td.clube { text-align: left; }
+tbody tr { background: #fff; border-top: 1px solid #e8ebf2; }
+tbody tr:nth-child(even) { background: #f6f7f9; }
+td { text-align: center; padding: 12px 8px; font-size: .92rem; }
+td.pos { border-left: 4px solid transparent; }
+tr.p1 td.pos { border-left-color: #d4a514; }
+tr.p2 td.pos { border-left-color: #a0a4ab; }
+tr.p3 td.pos { border-left-color: #a8693a; }
+td.clube { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.emblema { width: 32px; height: 32px; object-fit: contain; flex: none; }
+.sigla { width: 32px; height: 32px; border-radius: 50%; color: #fff; font-size: .62rem; font-weight: 700;
+         display: inline-flex; align-items: center; justify-content: center; flex: none; }
+th.total, td.total { background: #eaf0fb; font-weight: 700; }
+.nota { font-size: .78rem; color: #7b8494; margin-top: 10px; }
+</style>
+</head>
+<body>
+  <main>
+    <h1 id="titulo"></h1>
+    <section class="cartao">
+      <div class="cartao-titulo" id="subtitulo"></div>
+      <div class="rolagem">
+        <table>
+          <thead>
+            <tr><th>Pos</th><th class="esq">Clube</th><th>BR</th><th>CB</th><th>LIB</th><th class="total">Total</th></tr>
+          </thead>
+          <tbody id="tabela"></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="nota" id="nota"></p>
+  </main>
+  <script>
+const DADOS = {
+  "titulo": "Os maiores campeões do Brasil",
+  "atualizadoEm": "dezembro de 2026",
+  "observacao": "Títulos oficiais reconhecidos pela CBF e pela CONMEBOL até a temporada 2026.",
+  "times": [
+    { "nome": "Atlético-MG", "sigla": "CAM", "cor": "#1f1f1f", "emblema": "https://upload.wikimedia.org/wikipedia/commons/2/27/Clube_Atl%C3%A9tico_Mineiro_logo.svg", "titulos": { "brasileirao": 3, "copaDoBrasil": 2, "libertadores": 1 } },
+    { "nome": "Corinthians", "sigla": "COR", "cor": "#111111", "emblema": "https://upload.wikimedia.org/wikipedia/pt/b/b4/Corinthians_simbolo.png", "titulos": { "brasileirao": 7, "copaDoBrasil": 4, "libertadores": 1 } },
+    { "nome": "Cruzeiro", "sigla": "CRU", "cor": "#003da5", "emblema": "https://upload.wikimedia.org/wikipedia/commons/9/90/Cruzeiro_Esporte_Clube_%28logo%29.svg", "titulos": { "brasileirao": 4, "copaDoBrasil": 6, "libertadores": 2 } },
+    { "nome": "Flamengo", "sigla": "FLA", "cor": "#c8102e", "emblema": "https://upload.wikimedia.org/wikipedia/commons/9/96/Clube_de_Regatas_do_Flamengo_logo.svg", "titulos": { "brasileirao": 9, "copaDoBrasil": 5, "libertadores": 4 } },
+    { "nome": "Fluminense", "sigla": "FLU", "cor": "#7a0026", "emblema": "https://upload.wikimedia.org/wikipedia/commons/1/12/Fluminense_Football_Club.svg", "titulos": { "brasileirao": 4, "copaDoBrasil": 1, "libertadores": 1 } },
+    { "nome": "Grêmio", "sigla": "GRE", "cor": "#0d80bf", "emblema": "https://upload.wikimedia.org/wikipedia/commons/0/08/Gremio_logo.svg", "titulos": { "brasileirao": 2, "copaDoBrasil": 5, "libertadores": 3 } },
+    { "nome": "Internacional", "sigla": "INT", "cor": "#e30613", "emblema": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Sport_Club_Internacional_logo.svg", "titulos": { "brasileirao": 3, "copaDoBrasil": 1, "libertadores": 2 } },
+    { "nome": "Palmeiras", "sigla": "PAL", "cor": "#006437", "emblema": "https://upload.wikimedia.org/wikipedia/commons/6/68/Sociedade_Esportiva_Palmeiras_logo_%281_red_star%29.svg", "titulos": { "brasileirao": 12, "copaDoBrasil": 5, "libertadores": 4 } },
+    { "nome": "Santos", "sigla": "SAN", "cor": "#3a3a3a", "emblema": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png", "titulos": { "brasileirao": 8, "copaDoBrasil": 1, "libertadores": 3 } },
+    { "nome": "São Paulo", "sigla": "SAO", "cor": "#d40000", "emblema": "https://upload.wikimedia.org/wikipedia/commons/f/f4/S%C3%A3o_Paulo_Futebol_Clube_logo_%282022%29.svg", "titulos": { "brasileirao": 6, "copaDoBrasil": 1, "libertadores": 3 } }
+  ]
+};
+
+</script>
+  <script>
+const CHAVES = ["brasileirao", "copaDoBrasil", "libertadores"];
+
+const total = (t) => CHAVES.reduce((soma, c) => soma + t.titulos[c], 0);
+
+const ranking = [...DADOS.times].sort((a, b) =>
+  total(b) - total(a) ||
+  b.titulos.libertadores - a.titulos.libertadores ||
+  b.titulos.brasileirao - a.titulos.brasileirao
+);
+
+document.getElementById("titulo").textContent = DADOS.titulo;
+document.getElementById("subtitulo").textContent = "Maiores campeões do Brasil — até 2026";
+document.getElementById("nota").textContent = "Títulos oficiais reconhecidos pela CBF e pela CONMEBOL.";
+
+const tbody = document.getElementById("tabela");
+
+ranking.forEach((time, i) => {
+  const tr = document.createElement("tr");
+  if (i < 3) tr.className = "p" + (i + 1);
+
+  const img = document.createElement("img");
+  img.className = "emblema";
+  img.src = time.emblema;
+  img.alt = "Escudo do " + time.nome;
+  img.onerror = () => {
+    const s = document.createElement("span");
+    s.className = "sigla";
+    s.style.background = time.cor;
+    s.textContent = time.sigla;
+    img.replaceWith(s);
+  };
+
+  const tdClube = document.createElement("td");
+  tdClube.className = "clube";
+  tdClube.append(img, time.nome);
+
+  tr.innerHTML = `<td class="pos">${i + 1}</td>`;
+  tr.appendChild(tdClube);
+  CHAVES.forEach((c) => tr.insertAdjacentHTML("beforeend", `<td>${time.titulos[c]}</td>`));
+  tr.insertAdjacentHTML("beforeend", `<td class="total">${total(time)}</td>`);
+  tbody.appendChild(tr);
+});
+
+</script>
+</body>
+</html>

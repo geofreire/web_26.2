@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Abrigo Patas Amigas</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f5fb; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1b2433; }
+header { background: #7c3aed; color: #fff; padding: 18px 8vw; }
+header h1 { margin: 0 0 6px; font-size: 1.1rem; }
+header p { margin: 0; font-size: .8rem; }
+.grade { max-width: 760px; margin: 24px auto; padding: 0 16px;
+         display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.card { background: #fff; border-radius: 10px; box-shadow: 0 1px 6px rgba(0,0,0,.12); overflow: hidden;
+        display: flex; flex-direction: column; }
+.foto { position: relative; height: 155px; background: linear-gradient(135deg,#ddd6fe,#fbcfe8);
+        display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.especie { position: absolute; top: 8px; left: 8px; color: #fff; font-size: .7rem; font-weight: 600;
+           padding: 3px 8px; border-radius: 999px; }
+.cachorro .especie { background: #ea7a0c; }
+.gato .especie { background: #f59e0b; }
+.coelho .especie { background: #db2777; }
+.credito { font-size: .6rem; color: #6b7280; padding: 4px 12px; }
+.corpo { padding: 8px 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.corpo h2 { margin: 6px 0 0; font-size: 1rem; }
+.raca { font-size: .75rem; color: #6b7280; }
+.tags, .selos { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { background: #f1f3f7; color: #6b7280; font-size: .68rem; padding: 2px 8px; border-radius: 999px; }
+.desc { font-size: .8rem; color: #4b5563; margin: 0; }
+.selo { font-size: .65rem; font-weight: 700; color: #fff; padding: 2px 8px; border-radius: 999px; }
+.selo.disp { background: #16a34a; }
+.selo.vac { background: #0e7490; }
+.selo.ado { background: #9ca3af; }
+button { margin-top: auto; border: 0; border-radius: 4px; padding: 10px; background: #2563eb; color: #fff;
+         font-size: .8rem; cursor: pointer; }
+button:hover:not(:disabled) { background: #1d4ed8; }
+button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.adotado { filter: grayscale(1); opacity: .6; }
+.adotado button { background: #c7c9ce; cursor: not-allowed; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Abrigo Patas Amigas</h1>
+    <p>Paulo Afonso - BA</p>
+  </header>
+  <main id="lista" class="grade"></main>
+  <script>
+const ANIMAIS = [
+  { nome: "Thor", especie: "cachorro", raca: "Vira-lata", idade: "3 anos", porte: "grande", desc: "Brincalhão e ótimo com crianças.", adotado: false, vacinado: true, breed: "" },
+  { nome: "Mel", especie: "cachorro", raca: "Caramelo", idade: "2 anos", porte: "médio", desc: "Carinhosa, adora passear.", adotado: false, vacinado: true, breed: "" },
+  { nome: "Bidu", especie: "cachorro", raca: "Beagle", idade: "6 anos", porte: "médio", desc: "Calmo, ideal para apartamento.", adotado: true, vacinado: true, breed: "beagle" },
+  { nome: "Pipoca", especie: "cachorro", raca: "Poodle", idade: "1 ano", porte: "pequeno", desc: "Filhote cheia de energia.", adotado: false, vacinado: false, breed: "poodle" },
+  { nome: "Rex", especie: "cachorro", raca: "Pastor-alemão", idade: "8 anos", porte: "grande", desc: "Idoso tranquilo, precisa de quintal.", adotado: false, vacinado: true, breed: "germanshepherd" },
+  { nome: "Paçoca", especie: "cachorro", raca: "Vira-lata", idade: "4 anos", porte: "pequeno", desc: "Esperto e muito companheiro.", adotado: false, vacinado: true, breed: "" },
+  { nome: "Luna", especie: "gato", raca: "Siamês", idade: "2 anos", porte: "pequeno", desc: "Curiosa e falante.", adotado: false, vacinado: true },
+  { nome: "Frajola", especie: "gato", raca: "Sem raça definida", idade: "5 anos", porte: "pequeno", desc: "Dorminhoco profissional.", adotado: true, vacinado: true },
+  { nome: "Nina", especie: "gato", raca: "Persa", idade: "7 anos", porte: "pequeno", desc: "Tranquila, gosta de colo.", adotado: false, vacinado: true },
+  { nome: "Tigrão", especie: "gato", raca: "Sem raça definida", idade: "1 ano", porte: "pequeno", desc: "Filhote arteiro, se dá bem com cães.", adotado: false, vacinado: false },
+  { nome: "Floquinho", especie: "coelho", raca: "Mini Lop", idade: "1 ano", porte: "pequeno", desc: "Dócil, come muita cenoura.", adotado: false, vacinado: false },
+  { nome: "Amora", especie: "coelho", raca: "Angorá", idade: "3 anos", porte: "pequeno", desc: "Pelagem longa, precisa de escovação.", adotado: true, vacinado: true }
+];
+
+const ROTULO = { cachorro: "🐶 Cachorro", gato: "🐱 Gato", coelho: "🐰 Coelho" };
+const EMOJI = { cachorro: "🐶", gato: "🐱", coelho: "🐰" };
+
+const lista = document.getElementById("lista");
+
+ANIMAIS.forEach((a) => {
+  const card = document.createElement("article");
+  card.className = `card ${a.especie}` + (a.adotado ? " adotado" : "");
+  card.innerHTML = `
+    <div class="foto"><span>${EMOJI[a.especie]}</span><span class="especie">${ROTULO[a.especie]}</span></div>
+    <div class="corpo">
+      <h2>${a.nome}</h2>
+      <span class="raca">${a.raca}</span>
+      <div class="tags"><span class="tag">${a.idade}</span><span class="tag">${a.porte}</span></div>
+      <p class="desc">${a.desc}</p>
+      <div class="selos">
+        <span class="selo ${a.adotado ? "ado" : "disp"}">${a.adotado ? "Adotado" : "Disponível"}</span>
+        ${a.vacinado ? '<span class="selo vac">Vacinado</span>' : ""}
+      </div>
+      <button ${a.adotado ? "disabled" : ""}>Quero adotar</button>
+    </div>`;
+  lista.appendChild(card);
+
+  if (a.especie === "cachorro") {
+    const url = a.breed
+      ? `https://dog.ceo/api/breed/${a.breed}/images/random`
+      : "https://dog.ceo/api/breeds/image/random";
+    fetch(url)
+      .then((r) => r.json())
+      .then((d) => {
+        const img = document.createElement("img");
+        img.alt = `Foto de ${a.nome}`;
+        img.src = d.message;
+        img.onload = () => card.querySelector(".foto span").replaceWith(img);
+      })
+      .catch(() => {});
+  }
+
+  card.querySelector("button").addEventListener("click", () => {
+    if (!a.adotado) alert(`Obrigado pelo interesse em adotar ${a.nome}!`);
+  });
+});
+
+</script>
+</body>
+</html>
